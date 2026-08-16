@@ -1,47 +1,47 @@
-# GitOps — از لپ‌تاپ تا Cluster
+# GitOps — From Laptop to Cluster
 
-بخش «وب‌سایت» از پروژهٔ درس ارائهٔ مطالب علمی و فنی، با موضوع GitOps. همان
-روایتِ اسلایدها را دنبال می‌کند — شروع از مشکل، نه از تعریف — به‌علاوهٔ یک
-شبیه‌ساز تعاملی زنده، مقالهٔ مروری، و ویدیویی از یک محیط GitOps واقعی.
+The website for a university presentation project on GitOps (course: *Scientific
+and Technical Presentation*). It follows the same narrative as the slides —
+starting from the problem, not the definition — plus a live interactive
+simulator, a review paper, and a video of a real GitOps environment in action.
 
-## تماشای زنده
+## Live site
 
-سایت روی GitHub Pages مستقر است؛ فقط با باز کردن این آدرس، بدون هیچ سرور
-بیرونی یا نصب چیزی:
+Hosted on GitHub Pages — just open the link, no server or install required:
 
 **https://parsaivi.github.io/gitops-presentation/**
 
-## اجرای محلی
+## Running it locally
 
 ```bash
 git clone https://github.com/parsaivi/gitops-presentation.git
 cd gitops-presentation
 ```
 
-از اینجا دو راه هست:
+From here, two options:
 
-- **باز کردن مستقیم `index.html`** (دابل‌کلیک) — در بیشتر مرورگرها همین‌طوری
-  کار می‌کند. تنها استثنا: با پروتکل `file://` بعضی مرورگرها (فایرفاکس بیشتر
-  از کروم) فونت محلی را بلاک می‌کنند.
-- **اجرای یک سرور محلی سبک** (مطمئن‌تر، همیشه کار می‌کند):
+- **Open `index.html` directly** (double-click) — works in most browsers as-is.
+  One caveat: some browsers (Firefox more than Chrome) block local fonts when
+  loaded over the `file://` protocol.
+- **Run a lightweight local server** (more reliable, always works):
   ```bash
   python3 -m http.server 8000
   ```
-  و باز کردن <http://localhost:8000>
+  then open <http://localhost:8000>
 
-سایت کاملاً ایستا و آفلاین است — بدون build step، بدون وابستگی، بدون هیچ
-درخواست شبکه‌ای به بیرون.
+The site is fully static and offline — no build step, no dependencies, no
+outbound network requests.
 
-## محتوای مخزن
+## What's in this repo
 
-| فایل / پوشه | چیست |
+| File / folder | What it is |
 |---|---|
-| `index.html` | خود سایت — تک‌صفحه‌ای، راست‌به‌چپ، با شبیه‌ساز تعاملی GitOps |
-| `GitOps.pdf` | اسلاید ارائه |
-| `GitOps-Paper.pdf` | مقالهٔ مروری |
-| `GitOps.mp4` | ویدیو — یک محیط GitOps واقعی، از `git push` تا استقرار روی Kubernetes |
-| `assets/` | فونت کهربا، CSS، و جاوااسکریپت سایت |
+| `index.html` | The site itself — single-page, RTL, with an interactive GitOps simulator |
+| `GitOps.pdf` | Presentation slides |
+| `GitOps-Paper.pdf` | Review paper |
+| `GitOps.mp4` | Video — a real GitOps environment, from `git push` to a live Kubernetes deployment |
+| `assets/` | The site's font, CSS, and JavaScript |
 
 ---
 
-بخشی از پروژهٔ درس «ارائهٔ مطالب علمی و فنی» — پارسا ملکیان.
+Part of the *Scientific and Technical Presentation* course project — Parsa Malekian.
