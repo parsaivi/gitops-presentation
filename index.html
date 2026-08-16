@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitOps — از لپ‌تاپ تا Cluster</title>
+<meta name="description" content="روایتی از راه‌اندازی دستی تا GitOps کامل، همراه با شبیه‌سازی زندهٔ پایپلاین، Kubernetes و ArgoCD.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%23B0700F' stroke-width='2.5' stroke-dasharray='60 28'/%3E%3Ccircle cx='16' cy='2' r='3.4' fill='%23B0700F'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<div class="progress"><i id="progressBar"></i></div>
+
+<header class="top">
+  <div class="shell top-in">
+    <a class="wordmark" href="#top">Git<em>Ops</em></a>
+    <nav class="nav" id="nav">
+      <a class="nav-key" href="#works">اسلاید · مقاله · ویدیو</a>
+      <a href="#idea">تعریف</a>
+      <a href="#history">سیر تکامل</a>
+      <a href="#tools">ابزارها</a>
+      <a href="#console">شبیه‌ساز</a>
+      <a href="#closing">جمع‌بندی</a>
+      <a href="#designer">طراح</a>
+    </nav>
+    <div class="top-tools">
+      <button class="icon-btn" id="themeBtn" aria-label="تغییر تم روشن و تیره">
+        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="فهرست">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════ HERO ══════════════════════════════ -->
+<main id="top">
+<section class="hero">
+  <div class="shell hero-grid">
+    <div>
+      <p class="eyebrow">ارائهٔ مطالب علمی و فنی</p>
+      <h1>GitOps<span class="sub">از لپ‌تاپ تا Cluster</span></h1>
+      <p class="lede">
+        این متن از تعریف شروع نمی‌کند. با یک تیم دونفره و یک فایل zip شروع می‌کند و
+        قدم‌به‌قدم جلو می‌رود؛ هر راه‌حل، مشکل تازه‌ای می‌سازد و هر مشکل تازه، ابزار
+        بعدی را لازم می‌آورد. آنچه ته این زنجیره می‌ماند، چیزی است که امروز
+        اسمش را GitOps گذاشته‌ایم.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="#history">
+          <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          شروع روایت
+        </a>
+        <a class="btn btn-line" href="#console">شبیه‌ساز زنده</a>
+        <a class="btn btn-amber" href="#works">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h9"/></svg>
+          اسلاید، مقاله و ویدیو
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span>ارائه‌دهنده<b><a href="#designer">پارسا ملکیان</a></b></span>
+        <span>شمارهٔ دانشجویی<b>۴۰۲۱۷۱۰۷۵</b></span>
+        <span>قالب‌های ارائه<b><a href="#works">اسلاید · وب‌سایت · مقاله · ویدیو</a></b></span>
+      </div>
+    </div>
+
+    <!-- حلقهٔ آشتی: تنها نقش‌مایهٔ تزئینی صفحه، و دقیقاً موضوع بحث -->
+    <svg class="loop-mark" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="78" fill="none" stroke="currentColor" stroke-width="1.2"
+              stroke-dasharray="4 7"/>
+      <g class="spin">
+        <circle cx="100" cy="22" r="7" class="node"/>
+        <circle cx="167" cy="139" r="5" class="node alt"/>
+        <circle cx="33" cy="139" r="5" class="node alt"/>
+      </g>
+      <circle cx="100" cy="100" r="34" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M100 78 v44 M100 100 h22" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ DELIVERABLES ══════════════════════════ -->
+<!-- سه قالب دیگر پروژه. این بخش عمداً بلافاصله زیر hero و پیش از محتوای
+     آموزشی نشسته: رساندن بیننده به اسلاید، مقاله و ویدیو دلیل اصلی وجود
+     همین صفحه است، پس نباید ته صفحه لای «منابع» گم شود. -->
+<section class="band works-band" id="works">
+  <div class="shell">
+    <div class="band-head">
+      <p class="eyebrow">چهار قالب، یک موضوع</p>
+      <h2>اسلاید، مقاله و ویدیو</h2>
+      <p>این صفحه قالب دوم از چهار قالب ارائهٔ پروژه است. سه قالب دیگر همین‌جا
+        در دسترس‌اند؛ هر کدام همان روایت را با ابزار خودش می‌گوید — یکی برای
+        گفتن، یکی برای خواندن، یکی برای دیدن.</p>
+    </div>
+
+    <div class="works">
+      <a class="work" href="GitOps.pdf" target="_blank" rel="noopener">
+        <span class="work-n">قالب ۰۱</span>
+        <svg class="work-i" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3.5" y="5" width="25" height="17" rx="1.5"/>
+          <path d="M16 22v4M11.5 26h9M8.5 10.5h11M8.5 14.5h7"/>
+        </svg>
+        <h3>اسلاید ارائه</h3>
+        <p>همین روایت، فشرده و آمادهٔ ارائهٔ حضوری: از فایل zip روی لپ‌تاپ تا
+          حلقهٔ آشتی خودکار.</p>
+        <span class="work-go">
+          <!-- واژهٔ لاتین عمداً آخر خط است. رقم فارسی از نظر bidi کلاس EN دارد و
+               به آخرین حرفِ قویِ لاتینِ پیش از خودش می‌چسبد؛ اگر PDF اول بیاید،
+               عدد از «اسلاید» کنده می‌شود و «۱۵ PDF اسلاید» خوانده می‌شود. با
+               آخر آمدنِ PDF هیچ رقمی مجاور لاتین نیست و مسئله اصلاً پیش نمی‌آید. -->
+          <span class="work-meta">۱۵ اسلاید · ۰٫۶ مگابایت · PDF</span>
+          <span class="work-act">باز کردن
+            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span>
+      </a>
+
+      <a class="work" href="GitOps-Paper.pdf" target="_blank" rel="noopener">
+        <span class="work-n">قالب ۰۳</span>
+        <svg class="work-i" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M7 3h12l6 6v20H7z"/>
+          <path d="M19 3v6h6"/>
+          <path d="M11 15h10M11 19h10M11 23h6"/>
+        </svg>
+        <h3>مقالهٔ مروری</h3>
+        <p>نسخهٔ مکتوب و مستند: روش بررسی، تمایز دو حلقهٔ آشتی، نقدهای وارد بر
+          خودِ مفهوم، و یازده مرجع راستی‌آزمایی‌شده.</p>
+        <span class="work-go">
+          <span class="work-meta">۱۳ صفحه · ۰٫۱ مگابایت · PDF</span>
+          <span class="work-act">باز کردن
+            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span>
+      </a>
+
+      <a class="work" href="GitOps.mp4" target="_blank" rel="noopener">
+        <span class="work-n">قالب ۰۴</span>
+        <svg class="work-i" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="6" width="26" height="20" rx="2"/>
+          <path d="M13.5 12.5l6.5 3.5-6.5 3.5z"/>
+        </svg>
+        <h3>ویدیو</h3>
+        <p>یک محیط GitOps واقعی روی یک ماشین. دوربین مسیر یک تغییر را از
+          <code>git push</code> تا جایگزین شدن pod ها دنبال می‌کند.</p>
+        <span class="work-go">
+          <span class="work-meta">۹ دقیقه · ۳۰٫۷ مگابایت · MP4</span>
+          <span class="work-act">تماشا
+            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ DEFINITION ═══════════════════════════ -->
+<section class="band" id="idea">
+  <div class="shell">
+    <div class="band-head">
+      <p class="eyebrow">تعریف</p>
+      <h2>GitOps چیست؟</h2>
+    </div>
+
+    <blockquote class="thesis">
+      هر آنچه در <span>Git</span> نوشته شده، دقیقاً همان چیزی است که در حال اجراست.
+    </blockquote>
+
+    <div class="defs">
+      <article class="def">
+        <span class="def-k">۰۱ / منبع</span>
+        <h3>Git تنها مرجع است</h3>
+        <p>نه فقط کد؛ تنظیمات، زیرساخت و نحوهٔ استقرار هم داخل همان مخزن تعریف می‌شوند.</p>
+      </article>
+      <article class="def">
+        <span class="def-k">۰۲ / همگامی</span>
+        <h3>واگرایی خودبه‌خود جبران می‌شود</h3>
+        <p>عاملی پیوسته وضعیت واقعی را با آنچه در Git نوشته شده می‌سنجد و اختلاف را برمی‌دارد.</p>
+      </article>
+      <article class="def">
+        <span class="def-k">۰۳ / ردیابی</span>
+        <h3>هر تغییر یک Commit است</h3>
+        <p>پس هر تغییری نویسنده دارد، قابل بازبینی است، و بازگشتش به اندازهٔ یک دستور ساده است.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ HISTORY ════════════════════════════ -->
+<section class="band" id="history">
+  <div class="shell">
+    <div class="band-head">
+      <p class="eyebrow">سیر تکامل</p>
+      <h2>شش قدم تا GitOps</h2>
+      <p>
+        تیم دو نفر است: <b>علی</b> و <b>رضا</b>. در هر قدم یک چیز به مخزن اضافه می‌شود و
+        یک بدهی تازه روی دست تیم می‌ماند. همان بدهی است که قدم بعد را اجتناب‌ناپذیر می‌کند.
+      </p>
+    </div>
+
+    <ol class="history">
+
+      <li class="commit rise">
+        <div class="commit-h">
+          <h3>لپ‌تاپ علی</h3>
+          <span class="commit-sha">stage 01</span>
+        </div>
+        <p class="what">کد فقط روی یک لپ‌تاپ است. خروجی یک فایل فشرده که دستی روی سرور آپلود می‌شود.</p>
+        <div class="wireframe">
+          <span class="wf">laptop</span><span class="wf-a">──▶</span>
+          <span class="wf-stack">
+            <span class="wf hi">myproject_v2_final.zip</span>
+            <span class="wf hi">myproject_FINAL2.zip</span>
+          </span>
+          <span class="wf-a">──▶</span><span class="wf">185.x.x.x</span>
+        </div>
+        <div class="ledger">
+          <div class="led debt"><span class="led-k">بدهی</span>
+            <ul><li>هیچ تاریخچه‌ای در کار نیست؛ کدام فایل نسخهٔ درست است؟</li>
+                <li>رضا راهی برای اضافه‌شدن به این جریان ندارد.</li></ul></div>
+        </div>
+      </li>
+
+      <li class="commit rise">
+        <div class="commit-h">
+          <h3>Git و یک اسکریپت روی سرور</h3>
+          <span class="commit-sha">stage 02</span>
+        </div>
+        <p class="what">کد به یک مخزن مشترک می‌رود و روی سرور <code>deploy.sh</code> اجرا می‌شود.</p>
+        <div class="wireframe">
+          <span class="wf-stack"><span class="wf">ali</span><span class="wf">reza</span></span>
+          <span class="wf-a">──▶</span><span class="wf hi">git repo</span>
+          <span class="wf-a">──▶</span><span class="wf sh">$ ./deploy.sh</span>
+        </div>
+        <div class="ledger">
+          <div class="led win"><span class="led-k">به‌دست‌آمد</span>
+            <ul><li>تاریخچهٔ کد، و امکان کار هم‌زمان دو نفر.</li></ul></div>
+          <div class="led debt"><span class="led-k">بدهی</span>
+            <ul><li>محیط لپ‌تاپ و سرور یکی نیست — «روی سیستم من که کار می‌کرد.»</li>
+                <li>مراحل راه‌اندازی روی هر ماشین فرق دارد و جایی ثبت نشده.</li></ul></div>
+        </div>
+      </li>
+
+      <li class="commit rise">
+        <div class="commit-h">
+          <h3>Docker</h3>
+          <span class="commit-sha">stage 03</span>
+        </div>
+        <p class="what">محیط اجرا هم داخل مخزن توصیف می‌شود. خروجی یک image نسخه‌دار است که همه‌جا یکسان بالا می‌آید.</p>
+        <div class="wireframe">
+          <span class="wf">git repo</span><span class="wf-a">──▶</span>
+          <span class="wf">docker build</span><span class="wf-a">──▶</span>
+          <span class="wf hi">image:v1.0.3</span><span class="wf-a">──▶</span>
+          <span class="wf">servers</span>
+        </div>
+        <div class="ledger">
+          <div class="led win"><span class="led-k">به‌دست‌آمد</span>
+            <ul><li>«نحوهٔ ساخت» به مخزن اضافه شد و اختلاف محیط‌ها از بین رفت.</li></ul></div>
+          <div class="led debt"><span class="led-k">بدهی</span>
+            <ul><li>ساختن image و اجرای <code>docker run</code> با ده‌ها گزینه، هنوز کار دستِ آدم است.</li></ul></div>
+        </div>
+      </li>
+
+      <li class="commit rise">
+        <div class="commit-h">
+          <h3>CI/CD</h3>
+          <span class="commit-sha">stage 04</span>
+        </div>
+        <p class="what">به‌محض رسیدن commit، سامانه‌ای خودکار می‌سازد، آزمایش می‌کند و مستقر می‌کند.</p>
+        <div class="wireframe">
+          <span class="wf">git repo</span><span class="wf-a">──▶</span>
+          <span class="wf-pipe"><span class="wf">build</span><span class="wf">test</span><span class="wf">deploy</span></span>
+          <span class="wf-a">──▶</span><span class="wf">servers</span>
+        </div>
+        <div class="ledger">
+          <div class="led win"><span class="led-k">به‌دست‌آمد</span>
+            <ul><li>«نحوهٔ آزمایش و استقرار» هم به مخزن اضافه و خودکار شد.</li></ul></div>
+          <div class="led debt"><span class="led-k">بدهی</span>
+            <ul><li>بعد از لحظهٔ استقرار، دیگر کسی مراقب نیست. اگر سرویس بیفتد یا بار زیاد شود، چه؟</li></ul></div>
+        </div>
+      </li>
+
+      <li class="commit rise">
+        <div class="commit-h">
+          <h3>Kubernetes</h3>
+          <span class="commit-sha">stage 05</span>
+        </div>
+        <p class="what">به‌جای دستور دادن، وضعیت مطلوب را توصیف می‌کنیم؛ کلاستر خودش آن را برقرار نگه می‌دارد.</p>
+        <div class="wireframe">
+          <span class="wf-pipe"><span class="wf">build</span><span class="wf">test</span><span class="wf">deploy</span></span>
+          <span class="wf-a">──▶</span>
+          <span class="wf hi">cluster · node · pod</span>
+        </div>
+        <div class="ledger">
+          <div class="led win"><span class="led-k">به‌دست‌آمد</span>
+            <ul><li>ترمیم خودکار، مقیاس‌پذیری، و به‌روزرسانی بدون قطعی.</li></ul></div>
+          <div class="led debt"><span class="led-k">بدهی</span>
+            <ul><li>اگر رضا مستقیم با <code>kubectl</code> چیزی را عوض کند، کلاستر از Git فاصله می‌گیرد
+                و هیچ‌کس خبردار نمی‌شود. این فاصله را <b>واگرایی</b> می‌نامیم.</li></ul></div>
+        </div>
+      </li>
+
+      <li class="commit tip rise">
+        <div class="commit-h">
+          <h3>GitOps با ArgoCD</h3>
+          <span class="commit-sha">stage 06 · HEAD</span>
+        </div>
+        <p class="what">عاملی داخل خود کلاستر می‌نشیند، مخزن را می‌خواند و اختلاف را برمی‌دارد.</p>
+        <div class="wireframe">
+          <span class="wf hi">git repo</span><span class="wf-a">◀── pull ──</span>
+          <span class="wf sh">argo cd</span><span class="wf-a">── apply ──▶</span>
+          <span class="wf">cluster</span>
+        </div>
+        <div class="ledger">
+          <div class="led win"><span class="led-k">به‌دست‌آمد</span>
+            <ul><li>مخزن به مرجع کامل تبدیل شد: کد، محیط، استقرار، و وضعیت زندهٔ کلاستر.</li>
+                <li>ستون بدهی برای اولین بار خالی ماند.</li></ul></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════ TOOLS ═════════════════════════════ -->
+<section class="band" id="tools">
+  <div class="shell">
+    <div class="band-head">
+      <p class="eyebrow">پرانتز آموزشی</p>
+      <h2>سه ابزاری که در مسیر لازم شدند</h2>
+    </div>
+
+    <div class="tabbar" role="tablist">
+      <button class="tabbtn" role="tab" aria-selected="true" data-tab="cicd">CI/CD</button>
+      <button class="tabbtn" role="tab" aria-selected="false" data-tab="k8s">Kubernetes</button>
+      <button class="tabbtn" role="tab" aria-selected="false" data-tab="argo">ArgoCD</button>
+    </div>
+
+    <div class="tabpane" data-pane="cicd" role="tabpanel">
+      <blockquote class="thesis">
+        سامانه‌ای خودکار که ساخت، آزمایش و استقرار را بدون دخالت دستی بر عهده می‌گیرد.
+      </blockquote>
+      <div class="split">
+        <article>
+          <h3>CI — یکپارچه‌سازی پیوسته</h3>
+          <p>به‌محض رسیدن کد به مخزن، سامانه فعال می‌شود: کد کامپایل می‌شود، همهٔ تست‌ها اجرا
+             می‌شوند و در صورت موفقیت، یک image آمادهٔ استقرار ساخته می‌شود.</p>
+        </article>
+        <article>
+          <h3>CD — استقرار پیوسته</h3>
+          <p>پس از موفقیت مرحلهٔ قبل، image ساخته‌شده به registry فرستاده می‌شود و
+             از آنجا روی محیط هدف می‌نشیند.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="tabpane" data-pane="k8s" role="tabpanel" hidden>
+      <blockquote class="thesis">
+        وضعیت مطلوب را توصیف کنید؛ Kubernetes پیوسته تضمین می‌کند سیستم در همان وضعیت بماند.
+      </blockquote>
+      <div class="split">
+        <article>
+          <h3>ترمیم خودکار</h3>
+          <p>اگر یک container به هر دلیل متوقف شود، کلاستر بلافاصله متوجه می‌شود و
+             نمونه‌ای تازه بالا می‌آورد. هیچ دخالت انسانی لازم نیست.</p>
+        </article>
+        <article>
+          <h3>مقیاس‌پذیری</h3>
+          <p>با بالا رفتن ترافیک، تعداد نمونه‌های در حال اجرا زیاد می‌شود تا بار پخش شود؛
+             با کم شدن ترافیک، نمونه‌های اضافه حذف و منابع آزاد می‌شوند.</p>
+        </article>
+        <article>
+          <h3>به‌روزرسانی تدریجی</h3>
+          <p>نسخهٔ تازه یکی‌یکی جای نسخهٔ قبلی را می‌گیرد، نه همه با هم؛ بنابراین
+             سرویس در تمام طول به‌روزرسانی در دسترس می‌ماند.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="tabpane" data-pane="argo" role="tabpanel" hidden>
+      <blockquote class="thesis">
+        ابزاری که <span>داخل</span> کلاستر اجرا می‌شود، مخزن را می‌خواند و کلاستر را با آن یکی نگه می‌دارد.
+      </blockquote>
+      <div class="split">
+        <article class="pull verdict">
+          <span class="verdict-k">روش ArgoCD</span>
+          <h3>مدل Pull</h3>
+          <p>عاملی درون کلاستر نصب می‌شود، پیوسته مخزن را می‌خواند و به‌محض دیدن اختلاف،
+             وضعیت واقعی را با آنچه نوشته شده یکی می‌کند.</p>
+          <ul>
+            <li>ابزار CI/CD دیگر هیچ دسترسی‌ای به کلاستر لازم ندارد.</li>
+            <li>هر تغییر دستی و خارج از مخزن، تشخیص داده و برگردانده می‌شود.</li>
+          </ul>
+        </article>
+        <article class="push verdict">
+          <span class="verdict-k">روش پیشین</span>
+          <h3>مدل Push</h3>
+          <p>ابزار CI/CD پس از ساخت image خودش به کلاستر وصل می‌شود و تغییر را اعمال می‌کند.</p>
+          <ul>
+            <li>کلید ورود به کلاستر باید در اختیار سامانهٔ بیرونی باشد — ریسک امنیتی روشن.</li>
+            <li>اگر کسی مستقیم داخل کلاستر چیزی عوض کند، هیچ سیستمی متوجه نمی‌شود.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ CONSOLE ════════════════════════════ -->
+<section class="band console-band" id="console">
+  <div class="shell">
+    <div class="band-head">
+      <p class="eyebrow">شبیه‌ساز</p>
+      <h2>خودتان یک تغییر را تا کلاستر ببرید</h2>
+      <p>
+        مانیفست زیر واقعاً قابل ویرایش است. مقدار replicas یا نسخهٔ image را عوض کنید و
+        commit بزنید؛ بعد دنبال کنید که پایپلاین چه می‌سازد، ArgoCD کِی و چطور خودش
+        متوجه اختلاف می‌شود، و pod‌ها با چه ترتیبی عوض می‌شوند.
+        سیم‌های بین جعبه‌ها جهت واقعی جریان را نشان می‌دهند.
+      </p>
+    </div>
+
+    <div class="rig" id="rig">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+
+      <div class="rig-grid">
+
+        <!-- ── GIT ─────────────────────────────────────────────────── -->
+        <section class="node n-git" data-node="git">
+          <header class="node-h">
+            <svg class="node-ic" viewBox="0 0 24 24"><circle cx="18" cy="6" r="2.6"/><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M18 8.6v1.2a4 4 0 0 1-4 4H6M6 8.6v6.8"/></svg>
+            <h3>GIT REPO</h3>
+            <span class="sub">infra/deployment.yaml</span>
+          </header>
+          <div class="node-b">
+            <div class="manifest">
+<pre><span class="key">apiVersion</span>: apps/v1
+<span class="key">kind</span>: Deployment
+<span class="key">metadata</span>:
+  <span class="key">name</span>: shop-api
+<span class="key">spec</span>:
+  <span class="key">replicas</span>: <input id="inReplicas" type="number" min="1" max="8" value="2" aria-label="تعداد replica">
+  <span class="key">template</span>:
+    <span class="key">spec</span>:
+      <span class="key">containers</span>:
+        - <span class="key">name</span>: shop-api
+          <span class="key">image</span>: shop-api:<input id="inTag" type="text" value="v1.0.0" spellcheck="false" aria-label="نسخهٔ image"></pre>
+            </div>
+
+            <div class="dirty" id="dirty" hidden>تغییر ذخیره‌نشده در working tree</div>
+
+            <div class="act-row">
+              <button class="con-btn primary cmd" id="btnPush">
+                <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+                commit &amp; push
+              </button>
+              <label class="opt"><input type="checkbox" id="chkBreak"> تست را بشکن</label>
+            </div>
+
+            <div class="commits">
+              <div class="log-title">GIT LOG</div>
+              <ul class="clist" id="commitList"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── PIPELINE ────────────────────────────────────────────── -->
+        <section class="node n-ci" data-node="ci">
+          <header class="node-h">
+            <svg class="node-ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor" stroke="none"/><circle cx="14" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="17" cy="18" r="2" fill="currentColor" stroke="none"/></svg>
+            <h3>PIPELINE</h3>
+          </header>
+          <div class="node-b">
+            <div class="steps" id="steps">
+              <div class="step" data-st="checkout"><i class="bulb"></i><span>checkout</span><span class="dur"></span></div>
+              <div class="step" data-st="build"><i class="bulb"></i><span>build</span><span class="dur"></span></div>
+              <div class="step" data-st="test"><i class="bulb"></i><span>test</span><span class="dur"></span></div>
+              <div class="step" data-st="image"><i class="bulb"></i><span>push image</span><span class="dur"></span></div>
+            </div>
+            <p class="hint-line">
+              پایپلاین فقط می‌سازد و می‌فرستد.<br>هیچ اتصالی به کلاستر ندارد.
+            </p>
+          </div>
+        </section>
+
+        <!-- ── REGISTRY ────────────────────────────────────────────── -->
+        <section class="node n-reg" data-node="reg">
+          <header class="node-h">
+            <svg class="node-ic" viewBox="0 0 24 24"><path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2z"/><path d="M4 7.2l8 4.3 8-4.3M12 11.5V21"/></svg>
+            <h3>REGISTRY</h3>
+          </header>
+          <div class="node-b">
+            <ul class="tags" id="registryList"></ul>
+            <p class="hint-line">image‌ها اینجا می‌مانند تا kubelet آن‌ها را بکشد.</p>
+          </div>
+        </section>
+
+        <!-- ── ARGO ────────────────────────────────────────────────── -->
+        <section class="node n-argo" data-node="argo">
+          <header class="node-h">
+            <svg class="node-ic" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/></svg>
+            <h3>ARGO CD</h3>
+            <span class="sub">agent · in-cluster</span>
+          </header>
+          <div class="node-b argo-b">
+            <div style="display:grid; gap:.85rem">
+              <div class="app-row">
+                <span class="app-name">app/shop-api</span>
+                <span class="chip good" id="syncChip">Synced</span>
+                <span class="chip good" id="healthChip">Healthy</span>
+              </div>
+              <div class="poll">
+                <span class="poll-k">خواندن بعدی مخزن</span>
+                <div class="poll-t"><i id="pollBar"></i></div>
+              </div>
+              <p class="hint-line">
+                آرگو خودش مخزن را می‌خواند. هیچ‌کس از بیرون چیزی به کلاستر نمی‌فرستد.
+              </p>
+            </div>
+
+            <div style="display:grid; gap:.85rem">
+              <div class="diff" id="diffBox" hidden>
+                <div class="diff-k">GIT ↔ CLUSTER</div>
+                <pre id="diffText"></pre>
+              </div>
+              <div class="switches">
+                <label class="sw"><input type="checkbox" id="chkAutoSync" checked> Auto Sync
+                  <span class="state" id="asState">روشن</span></label>
+                <label class="sw"><input type="checkbox" id="chkSelfHeal" checked> Self Heal
+                  <span class="state" id="shState">روشن</span></label>
+              </div>
+              <button class="con-btn" id="btnSync" disabled>اعمال دستی</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── CLUSTER ─────────────────────────────────────────────── -->
+        <section class="node n-cluster" data-node="cluster">
+          <header class="node-h">
+            <svg class="node-ic" viewBox="0 0 24 24"><path d="M12 2.6l8.2 4.4v10L12 21.4 3.8 17V7z"/><circle cx="12" cy="12" r="2.6"/><path d="M12 9.4V6M14.3 13.4l2.6 2M9.7 13.4l-2.6 2"/></svg>
+            <h3>KUBERNETES</h3>
+            <span class="sub">ns/production</span>
+          </header>
+          <div class="node-b cluster-b">
+            <div class="desired-actual">
+              <div class="da"><span class="da-k">DESIRED · GIT</span><span class="da-v" id="desiredV">2 × v1.0.0</span></div>
+              <div class="da" id="actualWrap"><span class="da-k">ACTUAL · CLUSTER</span><span class="da-v" id="actualV">2 × v1.0.0</span></div>
+            </div>
+            <div class="worker">
+              <span class="worker-k">NODE-1</span>
+              <div class="pods" id="pods"></div>
+            </div>
+            <div class="tamper">
+              <span class="tamper-k">تغییر مستقیم، بدون commit —</span>
+              <button class="con-btn risk cmd" id="btnDrift">kubectl scale</button>
+              <button class="con-btn risk cmd" id="btnDriftImg">kubectl set image</button>
+              <button class="con-btn risk cmd" id="btnKill">delete pod</button>
+              <button class="con-btn" id="btnReset">ریست</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── STREAM ──────────────────────────────────────────────── -->
+        <section class="node n-log" data-node="log">
+          <header class="node-h">
+            <svg class="node-ic" viewBox="0 0 24 24"><path d="M4 5h16M4 10h10M4 15h13M4 20h7"/></svg>
+            <h3>EVENT STREAM</h3>
+          </header>
+          <div class="stream" id="stream"></div>
+        </section>
+
+      </div>
+    </div>
+
+    <div class="plays">
+      <article class="play">
+        <span class="play-k">سناریو ۰۱</span>
+        <p>نسخه را به <code>v1.1.0</code> ببرید و commit بزنید. دقت کنید pod‌ها یکی‌یکی عوض می‌شوند، نه همه با هم.</p>
+      </article>
+      <article class="play">
+        <span class="play-k">سناریو ۰۲</span>
+        <p>«تست را بشکن» را بزنید و دوباره commit کنید. کلاستر اصلاً تکان نمی‌خورد.</p>
+      </article>
+      <article class="play">
+        <span class="play-k">سناریو ۰۳</span>
+        <p>Self Heal را خاموش کنید و <code>kubectl scale</code> بزنید. واگرایی این‌بار می‌ماند — همان چیزی که در مدل Push هرگز دیده نمی‌شود.</p>
+      </article>
+      <article class="play">
+        <span class="play-k">سناریو ۰۴</span>
+        <p><code>delete pod</code> را بزنید. کلاستر خودش pod را برمی‌گرداند و آرگو همچنان Synced می‌ماند؛ چون مشخصات عوض نشده بود.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ CLOSING ════════════════════════════ -->
+<section class="band" id="closing">
+  <div class="shell">
+    <div class="band-head">
+      <p class="eyebrow">جمع‌بندی</p>
+      <h2>دفتر بدهی، از اول تا آخر</h2>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>قدم</th><th>چه چیزی به مخزن اضافه شد</th><th>چه بدهی‌ای ماند</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Git</td><td>مرجعی برای کد</td><td class="debt">محیط‌ها با هم فرق دارند</td></tr>
+          <tr><td>Docker</td><td>نحوهٔ ساخت فایل اجرایی</td><td class="debt">ساخت و راه‌اندازی هنوز دستی است</td></tr>
+          <tr><td>CI/CD</td><td>نحوهٔ آزمایش و استقرار</td><td class="debt">بعد از استقرار کسی مراقب نیست</td></tr>
+          <tr><td>Kubernetes</td><td>نحوهٔ مراقبت از کلاستر</td><td class="debt">واگرایی میان مخزن و واقعیت</td></tr>
+          <tr class="settled"><td>ArgoCD</td><td>مخزن همیشه برابر کلاستر است</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="band-head" style="margin-top:clamp(3rem,5vw,4.5rem)">
+      <p class="eyebrow">سه اصل</p>
+      <h2>آنچه باید بماند</h2>
+    </div>
+
+    <div class="laws">
+      <article class="law rise">
+        <span class="law-n">اصل ۰۱</span>
+        <div><h3>مخزن، تنها مرجع</h3>
+          <p>آنچه در Git ثبت نشده باشد، در سیستم اعتباری ندارد — حتی اگر همین حالا در حال اجرا باشد.</p></div>
+      </article>
+      <article class="law rise">
+        <span class="law-n">اصل ۰۲</span>
+        <div><h3>کشیدن، نه هل دادن</h3>
+          <p>کلاستر باید خودش وضعیت مطلوب را از مخزن بخواند؛ نه اینکه تغییرات از بیرون به آن تحمیل شود.</p></div>
+      </article>
+      <article class="law rise">
+        <span class="law-n">اصل ۰۳</span>
+        <div><h3>هر تغییر، یک Commit</h3>
+          <p>وقتی تاریخچه کامل باشد، بازگشت به گذشته هم به اندازهٔ یک <code>git revert</code> ساده است.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════ READS ═════════════════════════════ -->
+<section class="band">
+  <div class="shell">
+    <div class="band-head">
+      <p class="eyebrow">برای ادامه</p>
+      <h2>منابع بیرونی</h2>
+    </div>
+    <div class="reads">
+      <a class="read" href="https://opengitops.dev/" target="_blank" rel="noopener">
+        <b>OpenGitOps<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></b>
+        <span>چهار اصل رسمی، زیر نظر CNCF</span></a>
+      <a class="read" href="https://argo-cd.readthedocs.io/" target="_blank" rel="noopener">
+        <b>Argo CD Docs<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></b>
+        <span>از نصب تا الگوی App of Apps</span></a>
+      <a class="read" href="https://kubernetes.io/docs/concepts/" target="_blank" rel="noopener">
+        <b>Kubernetes Concepts<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></b>
+        <span>Pod، Deployment و حلقهٔ آشتی</span></a>
+      <a class="read" href="https://www.gitops.tech/" target="_blank" rel="noopener">
+        <b>GitOps.tech<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></b>
+        <span>مرور کوتاه الگوهای Push و Pull</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ DESIGNER ═════════════════════════════ -->
+<section class="band" id="designer">
+  <div class="shell">
+    <div class="band-head">
+      <p class="eyebrow">طراح سایت</p>
+      <h2>پشت این صفحه</h2>
+    </div>
+    <div class="author rise">
+      <img class="author-photo" src="assets/img/avatar.jpg" alt="پارسا ملکیان" width="104" height="104" loading="lazy">
+      <div class="author-txt">
+        <h3>پارسا ملکیان</h3>
+        <p>دانشجوی کارشناسی مهندسی کامپیوتر، دانشگاه صنعتی شریف</p>
+        <p class="author-interest">علاقه‌مند به هوش مصنوعی و مهندسی نرم‌افزار</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <!-- تکرار سه قالب در پای صفحه: هر که تا اینجا اسکرول کرده هم باید بدون
+         برگشتن به بالا به آن‌ها برسد. -->
+    <div class="foot-works">
+      <span class="foot-works-k">سه قالب دیگر این پروژه</span>
+      <a href="GitOps.pdf" target="_blank" rel="noopener">اسلاید ارائه
+        <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a href="GitOps-Paper.pdf" target="_blank" rel="noopener">مقالهٔ مروری
+        <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a href="GitOps.mp4" target="_blank" rel="noopener">ویدیو
+        <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    </div>
+    <div class="foot-in">
+      <p><b>GitOps — از لپ‌تاپ تا Cluster</b><br>پارسا ملکیان · ۴۰۲۱۷۱۰۷۵ · درس ارائهٔ مطالب علمی و فنی</p>
+      <p>حروف‌چینی با تایپ‌فیس کهربا</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/wires.js"></script>
+<script src="assets/js/simulator.js"></script>
+</body>
+</html>
